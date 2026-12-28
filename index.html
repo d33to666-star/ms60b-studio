@@ -733,6 +733,16 @@
               title="Unduh patch slot terpilih sebagai file teks hex .60b">⬇ Ekspor .60b</button>
           </div>
 
+          <!-- Batch Actions: isi bank dengan semua resep & kirim semua ke pedal -->
+          <div class="grid grid-cols-2 gap-1.5 mt-1.5">
+            <button id="btnFillBankRecipes" type="button"
+              class="px-2.5 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-slate-100 text-[11px] font-semibold transition"
+              title="Tulis semua 16 resep tone ke Bank Asli slot 01-16 (tersimpan di browser, bukan di pedal)">📚 Isi Bank: 16 Resep</button>
+            <button id="btnSendAllBank" type="button"
+              class="px-2.5 py-1.5 rounded-lg bg-zoom-crimson hover:bg-red-600 text-slate-100 text-[11px] font-semibold shadow transition"
+              title="Kirim semua patch terisi di bank ke Memory pedal berurutan (slot bank N -> Memory N) + Store permanen (0x32)">🚀 Kirim Semua ke Pedal</button>
+          </div>
+
           <!-- ================= EDITOR PATCH ASLI (142 EFEK MS-60B) ================= -->
           <div id="zoomEditorBox" class="mt-3 pt-3 border-t border-slate-600">
             <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -8396,6 +8406,45 @@ if (typeof module === 'object') {module.exports = apatch;}
       var pcSlot = Math.max(0, Math.min(49, ((state && state.memorySlot) || 1) - 1));
       sendRealPatchToPedal(hex, pcSlot, "Bank Asli slot " + pad2(zoomSelected + 1) + " -> Memory " + pad2(pcSlot + 1));
       showToast(state.midiConnected ? ("Patch Bank Asli slot " + pad2(zoomSelected + 1) + " dikirim & disimpan ke program aktif pedal (Memory " + pad2(pcSlot + 1) + ").") : "Simulasi kirim patch bank ke pedal (Patch Asli + PC + Store) dicatat di MIDI Monitor.", state.midiConnected ? "success" : "info");
+    };
+
+    // ---------- BATCH: isi bank dengan semua resep & kirim semua ke pedal ----------
+    var btnFillBank = document.getElementById("btnFillBankRecipes");
+    if (btnFillBank) btnFillBank.onclick = function () {
+      var recipes = (typeof TONE_RECIPES !== "undefined" && TONE_RECIPES) ? TONE_RECIPES : [];
+      if (!recipes.length) { showToast("Daftar resep tone tidak ditemukan.", "error"); return; }
+      var n = 0;
+      for (var i = 0; i < recipes.length && i < 50; i++) {
+        var r = recipes[i];
+        try {
+          var fakeStudio = {
+            patchName: r.patchName,
+            slots: (r.slots || []).map(function (s) {
+              return { effectId: s.effectId, enabled: !!s.enabled, values: (s.values || []).slice() };
+            })
+          };
+          zoomBank[i] = toHex(studioToBytes(fakeStudio));
+          n++;
+        } catch (e) {
+          console.warn("Resep gagal dikonversi ke patch asli:", r.id, e);
+        }
+      }
+      if (!n) { showToast("Tidak ada resep yang berhasil dikonversi.", "error"); return; }
+      saveBank();
+      renderZoomBank();
+      showToast(n + " resep ditulis ke Bank Asli slot 01-" + pad2(n) + ". Klik \"Kirim Semua ke Pedal\" untuk mengirim ke memory pedal.", "success");
+    };
+
+    var btnSendAllBank = document.getElementById("btnSendAllBank");
+    if (btnSendAllBank) btnSendAllBank.onclick = function () {
+      var filled = [];
+      for (var i = 0; i < 50; i++) if (zoomBank[i]) filled.push(i);
+      if (!filled.length) { showToast("Bank masih kosong. Klik \"Isi Bank: 16 Resep\" dulu.", "warning"); return; }
+      filled.forEach(function (i) {
+        sendRealPatchToPedal(zoomBank[i], i, "Bank slot " + pad2(i + 1) + " -> Memory " + pad2(i + 1));
+      });
+      var last = pad2(filled[filled.length - 1] + 1);
+      showToast("Antrean " + filled.length + " patch dikirim berurutan ke Memory 01-" + last + " (Editor + PC + Store 0x32). Tunggu selesai sebelum memutus kabel.", state.midiConnected ? "success" : "info");
     };
 
     var btnTuner = document.getElementById("btnZoomTuner");
