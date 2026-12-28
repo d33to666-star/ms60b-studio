@@ -41,11 +41,11 @@
   <style>
     /* Custom Brushed Metal & Zoom MS-60B Chassis Aesthetics */
     body {
-      background-color: #f0f4f8;
+      background-color: #1e293b;
       background-image:
         radial-gradient(circle at 20% 15%, rgba(142, 20, 36, 0.16), transparent 45%),
         radial-gradient(circle at 85% 80%, rgba(30, 41, 59, 0.35), transparent 50%);
-      color: #1e293b;
+      color: #e2e8f0;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
@@ -151,11 +151,11 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: #f1f5f9;
+      background: #1e293b;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: #475569;
       border-radius: 9999px;
     }
 
@@ -168,13 +168,13 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- TOP STUDIO NAVBAR -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-6 py-2.5">
+  <header class="sticky top-0 z-40 bg-slate-800/95 backdrop-blur-md border-b border-slate-600/80 px-3 sm:px-6 py-2.5">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
         <div
           class="w-9 h-9 rounded-lg bg-gradient-to-br from-zoom-crimson to-zoom-dark border border-red-400/30 flex items-center justify-center shadow-lg shadow-red-950/50">
-          <span class="font-mono font-extrabold text-xs tracking-tighter text-slate-800">MS60B</span>
+          <span class="font-mono font-extrabold text-xs tracking-tighter text-slate-100">MS60B</span>
         </div>
         <!-- USER PROFILE PHOTO -->
         <div class="relative">
@@ -188,7 +188,7 @@
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="font-bold text-sm sm:text-base tracking-tight text-slate-800">MS-60B STUDIO</h1>
+            <h1 class="font-bold text-sm sm:text-base tracking-tight text-slate-100">MS-60B STUDIO</h1>
             <span
               class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-gradient-to-r from-amber-500/20 to-red-500/20 text-amber-300 border border-amber-500/40 tracking-wide shadow-sm">
               ★ G00dN1ght Tonez
@@ -197,7 +197,7 @@
               class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-red-950/90 text-red-300 border border-red-800/60 hidden sm:inline">FW
               v2.00</span>
           </div>
-          <p class="text-[11px] text-slate-500 hidden sm:block">G00dN1ght Tonez Signature Edition • Bass MultiStomp Tone
+          <p class="text-[11px] text-slate-300 hidden sm:block">G00dN1ght Tonez Signature Edition • Bass MultiStomp Tone
             Designer & WebMIDI Controller</p>
         </div>
       </div>
@@ -206,20 +206,20 @@
       <div class="flex items-center gap-2 flex-wrap">
         <!-- LCD Backlight Theme Switcher -->
         <button id="btnToggleLcdTheme" title="Ganti warna lampu LCD (Hijau Klasik / Amber)"
-          class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-100 border border-slate-300 text-xs font-mono text-slate-600 flex items-center gap-1.5 transition">
+          class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-600 border border-slate-500 text-xs font-mono text-slate-300 flex items-center gap-1.5 transition">
           <span class="w-2.5 h-2.5 rounded-full bg-[#c8d6be] border border-slate-500" id="lcdThemeDot"></span>
           <span class="hidden md:inline">LCD</span>
         </button>
 
         <!-- MIDI Port Selector -->
         <select id="midiOutputSelect"
-          class="bg-slate-900 border border-slate-300 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 font-mono max-w-[160px] sm:max-w-[210px] focus:outline-none focus:border-red-500">
+          class="bg-slate-900 border border-slate-500 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 font-mono max-w-[160px] sm:max-w-[210px] focus:outline-none focus:border-red-500">
           <option value="">-- Mode Offline (Simulasi) --</option>
         </select>
 
         <!-- Connect / Scan USB MIDI Button -->
         <button id="btnConnectMidi"
-          class="px-3 py-1.5 rounded-lg bg-zoom-crimson hover:bg-red-600 active:bg-red-800 text-slate-800 text-xs font-semibold shadow-md shadow-red-950/50 flex items-center gap-1.5 transition">
+          class="px-3 py-1.5 rounded-lg bg-zoom-crimson hover:bg-red-600 active:bg-red-800 text-slate-100 text-xs font-semibold shadow-md shadow-red-950/50 flex items-center gap-1.5 transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
@@ -228,7 +228,7 @@
 
         <!-- Live Connection Status Badge -->
         <div id="midiStatusBadge"
-          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-200 text-[11px] font-mono text-slate-500">
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-600 text-[11px] font-mono text-slate-300">
           <span id="midiStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
           <span id="midiStatusText">OFFLINE</span>
         </div>
@@ -247,44 +247,44 @@
     <section class="lg:col-span-7 flex flex-col gap-5">
 
       <!-- 0. WEB AUDIO STUDIO MONITOR (LIVE AUDIO PREVIEW & BASS INPUT) -->
-      <div class="bg-gradient-to-r from-slate-900/95 via-slate-900/90 to-red-950/30 border border-slate-200 rounded-2xl p-3 sm:p-3.5 shadow-xl">
+      <div class="bg-gradient-to-r from-slate-900/95 via-slate-900/90 to-red-950/30 border border-slate-600 rounded-2xl p-3 sm:p-3.5 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2">
             <button id="btnAudioToggle"
-              class="px-3 py-1.5 rounded-lg bg-zoom-crimson hover:bg-red-600 text-slate-800 text-xs font-semibold shadow flex items-center gap-1.5 transition">
+              class="px-3 py-1.5 rounded-lg bg-zoom-crimson hover:bg-red-600 text-slate-100 text-xs font-semibold shadow flex items-center gap-1.5 transition">
               <span id="audioToggleIcon">▶</span>
               <span id="audioToggleLabel">Putar Riff Bass</span>
             </button>
             <select id="audioRiffSelect"
-              class="bg-slate-950 border border-slate-300 text-slate-200 text-xs rounded-lg px-2 py-1.5 font-mono focus:outline-none focus:border-red-500">
+              class="bg-slate-950 border border-slate-500 text-slate-200 text-xs rounded-lg px-2 py-1.5 font-mono focus:outline-none focus:border-red-500">
               <option value="finger">Fingerstyle Pop/Rock</option>
               <option value="slap">Slap &amp; Pop Funk</option>
               <option value="reggae">Reggae / Dub Sub</option>
               <option value="jazz">Jazz Walking Bass</option>
             </select>
             <button id="btnLiveInput"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-mono text-cyan-300 transition"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-xs font-mono text-cyan-300 transition"
               title="Gunakan Input Bass langsung dari Audio Interface / Mic">
               🎸 Live Input
             </button>
           </div>
           <div class="flex items-center gap-2.5">
             <div class="flex items-center gap-1.5">
-              <span class="text-[10px] font-mono text-slate-500">VOL</span>
+              <span class="text-[10px] font-mono text-slate-300">VOL</span>
               <input id="audioMasterVol" type="range" min="0" max="100" value="75"
                 class="w-16 sm:w-20 accent-red-500 cursor-pointer" />
             </div>
             <span id="audioStatusBadge"
-              class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-950 text-slate-500 border border-slate-200">AUDIO: IDLE</span>
+              class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-950 text-slate-300 border border-slate-600">AUDIO: IDLE</span>
           </div>
         </div>
       </div>
 
       <!-- 1. INTERACTIVE 4-SLOT SIGNAL CHAIN EDITOR -->
-      <div class="bg-white/90 border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-xl">
+      <div class="bg-slate-700/90 border border-slate-600 rounded-2xl p-3.5 sm:p-4 shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
-            <span class="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold">Signal Chain (Maks. 4
+            <span class="text-xs font-mono uppercase tracking-wider text-slate-300 font-semibold">Signal Chain (Maks. 4
               Blok MS-60B)</span>
             <span id="dspLoadBadge"
               class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-700/50">DSP:
@@ -292,12 +292,12 @@
           </div>
           <div class="flex items-center gap-1.5">
             <button id="btnPullFromPedal"
-              class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-mono text-slate-200 flex items-center gap-1 transition"
+              class="px-2.5 py-1 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-[11px] font-mono text-slate-200 flex items-center gap-1 transition"
               title="Ambil Patch aktif dari Zoom MS-60B via SysEx">
               <span>⬇ Pull Pedal</span>
             </button>
             <button id="btnPushToPedal"
-              class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-[11px] font-mono font-semibold text-slate-800 flex items-center gap-1 shadow transition"
+              class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-[11px] font-mono font-semibold text-slate-100 flex items-center gap-1 shadow transition"
               title="Kirim seluruh racikan Patch ini ke Zoom MS-60B">
               <span>⬆ Sync ke MS-60B</span>
             </button>
@@ -316,9 +316,9 @@
         <div class="flex items-center justify-between mb-3 px-1">
           <div class="flex items-center gap-2">
             <div
-              class="w-3 h-3 rounded-full bg-slate-100 border border-slate-500 shadow-inner flex items-center justify-center text-[7px] text-slate-500">
+              class="w-3 h-3 rounded-full bg-slate-600 border border-slate-500 shadow-inner flex items-center justify-center text-[7px] text-slate-300">
               +</div>
-            <span class="font-sans font-black tracking-widest text-slate-800/95 text-lg sm:text-xl italic">ZOOM</span>
+            <span class="font-sans font-black tracking-widest text-slate-100/95 text-lg sm:text-xl italic">ZOOM</span>
             <span class="font-mono text-xs text-red-200/80 tracking-wider uppercase">MultiStomp</span>
             <span
               class="hidden sm:inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-black/45 text-amber-300/95 border border-amber-400/30 shadow-inner tracking-wider">
@@ -330,13 +330,13 @@
             <div class="flex items-center gap-1.5 bg-black/35 px-2.5 py-1 rounded-lg border border-white/10">
               <span class="text-[10px] font-mono text-red-200">MEM:</span>
               <select id="pedalMemorySlot"
-                class="bg-transparent text-slate-800 font-mono text-xs font-bold focus:outline-none cursor-pointer">
+                class="bg-transparent text-slate-100 font-mono text-xs font-bold focus:outline-none cursor-pointer">
                 <!-- Populated 01 to 50 -->
               </select>
             </div>
-            <span class="font-sans font-extrabold text-slate-800 text-base sm:text-lg tracking-tight">MS-60B</span>
+            <span class="font-sans font-extrabold text-slate-100 text-base sm:text-lg tracking-tight">MS-60B</span>
             <div
-              class="w-3 h-3 rounded-full bg-slate-100 border border-slate-500 shadow-inner flex items-center justify-center text-[7px] text-slate-500">
+              class="w-3 h-3 rounded-full bg-slate-600 border border-slate-500 shadow-inner flex items-center justify-center text-[7px] text-slate-300">
               +</div>
           </div>
         </div>
@@ -398,21 +398,21 @@
             class="col-span-12 sm:col-span-4 flex flex-row sm:flex-col items-center justify-between sm:justify-center gap-2 bg-black/25 p-2.5 rounded-2xl border border-white/10">
             <div class="grid grid-cols-3 gap-1 w-28">
               <div></div>
-              <button id="btnPadUp" class="tactile-btn h-7 rounded flex items-center justify-center text-slate-800 text-xs"
+              <button id="btnPadUp" class="tactile-btn h-7 rounded flex items-center justify-center text-slate-100 text-xs"
                 title="Slot / Efek Sebelumnya">▲</button>
               <div></div>
               <button id="btnPadLeft"
-                class="tactile-btn h-7 rounded flex items-center justify-center text-slate-800 text-xs"
+                class="tactile-btn h-7 rounded flex items-center justify-center text-slate-100 text-xs"
                 title="Geser ke Slot Kiri">◀</button>
               <button id="btnPageFlip"
                 class="tactile-btn h-7 rounded flex items-center justify-center text-[10px] font-mono font-bold text-amber-300"
                 title="Ganti Halaman Parameter (Page 1 / 2)">PAGE</button>
               <button id="btnPadRight"
-                class="tactile-btn h-7 rounded flex items-center justify-center text-slate-800 text-xs"
+                class="tactile-btn h-7 rounded flex items-center justify-center text-slate-100 text-xs"
                 title="Geser ke Slot Kanan">▶</button>
               <div></div>
               <button id="btnPadDown"
-                class="tactile-btn h-7 rounded flex items-center justify-center text-slate-800 text-xs"
+                class="tactile-btn h-7 rounded flex items-center justify-center text-slate-100 text-xs"
                 title="Slot / Efek Berikutnya">▼</button>
               <div></div>
             </div>
@@ -436,7 +436,7 @@
                 <div class="knob-indicator w-1.5 h-5 bg-white rounded-full origin-bottom -translate-y-2.5 shadow"></div>
               </div>
               <span id="knobVal0"
-                class="mt-1.5 text-xs font-mono font-bold text-slate-800 bg-black/40 px-2 py-0.5 rounded">65</span>
+                class="mt-1.5 text-xs font-mono font-bold text-slate-100 bg-black/40 px-2 py-0.5 rounded">65</span>
             </div>
 
             <!-- Knob 2 -->
@@ -448,7 +448,7 @@
                 <div class="knob-indicator w-1.5 h-5 bg-white rounded-full origin-bottom -translate-y-2.5 shadow"></div>
               </div>
               <span id="knobVal1"
-                class="mt-1.5 text-xs font-mono font-bold text-slate-800 bg-black/40 px-2 py-0.5 rounded">72</span>
+                class="mt-1.5 text-xs font-mono font-bold text-slate-100 bg-black/40 px-2 py-0.5 rounded">72</span>
             </div>
 
             <!-- Knob 3 -->
@@ -460,7 +460,7 @@
                 <div class="knob-indicator w-1.5 h-5 bg-white rounded-full origin-bottom -translate-y-2.5 shadow"></div>
               </div>
               <span id="knobVal2"
-                class="mt-1.5 text-xs font-mono font-bold text-slate-800 bg-black/40 px-2 py-0.5 rounded">58</span>
+                class="mt-1.5 text-xs font-mono font-bold text-slate-100 bg-black/40 px-2 py-0.5 rounded">58</span>
             </div>
           </div>
         </div>
@@ -488,7 +488,7 @@
 
             <!-- Heavy Chrome Footswitch -->
             <button id="btnFootswitch"
-              class="w-16 h-16 sm:w-20 sm:h-20 rounded-full footswitch-cap border-4 border-slate-200 flex items-center justify-center cursor-pointer"
+              class="w-16 h-16 sm:w-20 sm:h-20 rounded-full footswitch-cap border-4 border-slate-600 flex items-center justify-center cursor-pointer"
               title="Klik untuk Toggle Bypass / Active Pedal">
               <div class="w-8 h-8 rounded-full border border-slate-400/50"></div>
             </button>
@@ -508,25 +508,25 @@
       </div>
 
       <!-- 3. COLLAPSIBLE LIVE SYSEX / MIDI MONITOR DRAWER -->
-      <div class="bg-white/95 border border-slate-200 rounded-2xl overflow-hidden">
+      <div class="bg-slate-800/95 border border-slate-600 rounded-2xl overflow-hidden">
         <button id="btnToggleMidiLog"
-          class="w-full px-4 py-2.5 flex items-center justify-between text-xs font-mono text-slate-600 hover:bg-slate-100/60 transition">
+          class="w-full px-4 py-2.5 flex items-center justify-between text-xs font-mono text-slate-300 hover:bg-slate-600/60 transition">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
             <span class="font-semibold">LIVE ZOOM MS-60B SYSEX & MIDI HEX MONITOR</span>
           </div>
           <span id="midiLogArrow">▼</span>
         </button>
-        <div id="midiLogDrawer" class="hidden border-t border-slate-200 p-3 bg-slate-950">
+        <div id="midiLogDrawer" class="hidden border-t border-slate-600 p-3 bg-slate-950">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[10px] font-mono text-slate-500">Protokol Zoom MS-60B (Manufacturer ID: 52h | Device ID:
+            <span class="text-[10px] font-mono text-slate-300">Protokol Zoom MS-60B (Manufacturer ID: 52h | Device ID:
               5Fh)</span>
             <button id="btnClearMidiLog" class="text-[10px] font-mono text-red-400 hover:underline">Bersihkan
               Log</button>
           </div>
           <div id="midiLogOutput"
-            class="h-32 overflow-y-auto font-mono text-[11px] space-y-1 text-emerald-400 bg-black/60 p-2.5 rounded-lg border border-slate-200/80">
-            <div class="text-slate-500">[SYSTEM] Siap. Hubungkan Zoom MS-60B via kabel USB / OTG lalu klik "Hubungkan
+            class="h-32 overflow-y-auto font-mono text-[11px] space-y-1 text-emerald-400 bg-black/60 p-2.5 rounded-lg border border-slate-600/80">
+            <div class="text-slate-300">[SYSTEM] Siap. Hubungkan Zoom MS-60B via kabel USB / OTG lalu klik "Hubungkan
               MS-60B".</div>
           </div>
         </div>
@@ -538,25 +538,25 @@
     <aside class="lg:col-span-5 flex flex-col gap-4">
 
       <!-- Navigation Tabs -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-200">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-600">
         <button
-          class="side-tab-btn px-1.5 py-2 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-800 transition"
+          class="side-tab-btn px-1.5 py-2 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-slate-100 transition"
           data-tab="recipes">
           🎛️ Resep Tone
         </button>
         <button
-          class="side-tab-btn px-1.5 py-2 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-800 transition"
+          class="side-tab-btn px-1.5 py-2 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-slate-100 transition"
           data-tab="library">
           💾 Patch & Setlist
         </button>
         <button
-          class="side-tab-btn px-1.5 py-2 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-800 transition"
+          class="side-tab-btn px-1.5 py-2 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-slate-100 transition"
           data-tab="cheatsheet">
           📋 Cheat Sheet
         </button>
 
         <button
-          class="side-tab-btn active px-1.5 py-2 rounded-lg text-[11px] font-semibold bg-zoom-crimson text-slate-800 shadow transition"
+          class="side-tab-btn active px-1.5 py-2 rounded-lg text-[11px] font-semibold bg-zoom-crimson text-slate-100 shadow transition"
           data-tab="zoombank">
           🔌 Zoom Asli
         </button>
@@ -564,14 +564,14 @@
 
       <!-- TAB 1: CURATED BASS TONE RECIPES (AGUILAR, GK, SVT, ETC.) -->
       <div id="tab-recipes" class="side-tab-panel hidden flex-col gap-3">
-        <div class="bg-white/95 border border-slate-200 rounded-2xl p-4">
+        <div class="bg-slate-800/95 border border-slate-600 rounded-2xl p-4">
           <div class="flex items-center justify-between mb-1">
-            <h2 class="text-sm font-bold text-slate-800">Resep Tone Bass Legendaris</h2>
+            <h2 class="text-sm font-bold text-slate-100">Resep Tone Bass Legendaris</h2>
             <span
               class="text-[10px] font-mono text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800/50">1-Klik
               Racik</span>
           </div>
-          <p class="text-xs text-slate-500 mb-3">Pilih karakter amp & preamp ikonik. Rantai efek dan angka parameter
+          <p class="text-xs text-slate-300 mb-3">Pilih karakter amp & preamp ikonik. Rantai efek dan angka parameter
             MS-60B langsung disusun otomatis.</p>
 
           <div id="toneRecipesList" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
@@ -582,14 +582,14 @@
 
       <!-- TAB 2: PATCH LIBRARIAN & SETLIST MANAGER -->
       <div id="tab-library" class="side-tab-panel hidden flex-col gap-3">
-        <div class="bg-white/95 border border-slate-200 rounded-2xl p-4">
+        <div class="bg-slate-800/95 border border-slate-600 rounded-2xl p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h2 class="text-sm font-bold text-slate-800">Bank Patch & Setlist Gig</h2>
-              <p class="text-[11px] text-slate-500">Simpan racikan lokal atau ekspor file .SYX / .JSON</p>
+              <h2 class="text-sm font-bold text-slate-100">Bank Patch & Setlist Gig</h2>
+              <p class="text-[11px] text-slate-300">Simpan racikan lokal atau ekspor file .SYX / .JSON</p>
             </div>
             <button id="btnSaveCurrentToBank"
-              class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-800 text-xs font-semibold shadow transition">
+              class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow transition">
               + Simpan Patch Ini
             </button>
           </div>
@@ -597,26 +597,26 @@
           <!-- Setlist Filter Pills -->
           <div class="flex flex-wrap gap-1.5 mb-3" id="setlistFilterBar">
             <button
-              class="setlist-pill active px-2.5 py-1 rounded-full text-[11px] font-medium bg-red-900/80 text-slate-800 border border-red-600/50"
+              class="setlist-pill active px-2.5 py-1 rounded-full text-[11px] font-medium bg-red-900/80 text-slate-100 border border-red-600/50"
               data-setlist="ALL">Semua</button>
             <button
-              class="setlist-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200"
+              class="setlist-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-600 text-slate-300 hover:bg-slate-500"
               data-setlist="Top 40">Top 40</button>
             <button
-              class="setlist-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200"
+              class="setlist-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-600 text-slate-300 hover:bg-slate-500"
               data-setlist="Jazz / Soul">Jazz / Soul</button>
             <button
-              class="setlist-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200"
+              class="setlist-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-600 text-slate-300 hover:bg-slate-500"
               data-setlist="Dangdut / Pop">Dangdut / Pop</button>
             <button
-              class="setlist-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200"
+              class="setlist-pill px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-600 text-slate-300 hover:bg-slate-500"
               data-setlist="Reggae / Dub">Reggae / Dub</button>
           <button data-setlist="Funk / Fusion"
-            class="setlist-pill px-3 py-1 rounded-full text-xs font-mono bg-slate-100 hover:bg-red-900/50 border border-slate-300 text-slate-600 hover:text-red-300 transition">Funk / Fusion</button>
+            class="setlist-pill px-3 py-1 rounded-full text-xs font-mono bg-slate-600 hover:bg-red-900/50 border border-slate-500 text-slate-300 hover:text-red-300 transition">Funk / Fusion</button>
           <button data-setlist="Rock / Prog"
-            class="setlist-pill px-3 py-1 rounded-full text-xs font-mono bg-slate-100 hover:bg-red-900/50 border border-slate-300 text-slate-600 hover:text-red-300 transition">Rock / Prog</button>
+            class="setlist-pill px-3 py-1 rounded-full text-xs font-mono bg-slate-600 hover:bg-red-900/50 border border-slate-500 text-slate-300 hover:text-red-300 transition">Rock / Prog</button>
           <button data-setlist="Motown / Soul"
-            class="setlist-pill px-3 py-1 rounded-full text-xs font-mono bg-slate-100 hover:bg-red-900/50 border border-slate-300 text-slate-600 hover:text-red-300 transition">Motown / Soul</button>
+            class="setlist-pill px-3 py-1 rounded-full text-xs font-mono bg-slate-600 hover:bg-red-900/50 border border-slate-500 text-slate-300 hover:text-red-300 transition">Motown / Soul</button>
           </div>
 
           <!-- Saved Patches List -->
@@ -625,20 +625,20 @@
           </div>
 
           <!-- Import / Export SysEx & JSON -->
-          <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="pt-3 border-t border-slate-600 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
               <button id="btnExportSyx"
-                class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-mono text-amber-300 transition"
+                class="px-2.5 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-[11px] font-mono text-amber-300 transition"
                 title="Unduh file binary SysEx (.syx) kompatibel ToneLib / MS-60B">
                 ⬇ Ekspor .SYX
               </button>
               <button id="btnExportJson"
-                class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-mono text-slate-200 transition">
+                class="px-2.5 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-[11px] font-mono text-slate-200 transition">
                 ⬇ Backup JSON
               </button>
             </div>
             <label
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-mono text-cyan-300 cursor-pointer transition">
+              class="px-2.5 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-[11px] font-mono text-cyan-300 cursor-pointer transition">
               ⬆ Impor .SYX / .60b / .ZIP / .JSON
               <input type="file" id="fileImportPatch" accept=".syx,.json" class="hidden" />
             </label>
@@ -648,20 +648,20 @@
 
       <!-- TAB 3: PARAMETER CHEAT SHEET (FOR MANUAL DIALING WITHOUT CABLE) -->
       <div id="tab-cheatsheet" class="side-tab-panel hidden flex-col gap-3">
-        <div class="bg-white/95 border border-slate-200 rounded-2xl p-4">
+        <div class="bg-slate-800/95 border border-slate-600 rounded-2xl p-4">
           <div class="flex items-center justify-between mb-2">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-sm font-bold text-slate-800">Panduan Angka Knob Manual</h2>
+                <h2 class="text-sm font-bold text-slate-100">Panduan Angka Knob Manual</h2>
                 <span
                   class="text-[10px] font-mono text-amber-300 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-700/40">G00dN1ght
                   Tonez</span>
               </div>
-              <p class="text-[11px] text-slate-500">Putar langsung knob di pedal fisik Zoom MS-60B Anda mengikuti tabel
+              <p class="text-[11px] text-slate-300">Putar langsung knob di pedal fisik Zoom MS-60B Anda mengikuti tabel
                 angka di bawah ini:</p>
             </div>
             <button id="btnCopyCheatSheet"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-mono text-slate-200 transition">
+              class="px-2.5 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-[11px] font-mono text-slate-200 transition">
               📋 Salin Teks
             </button>
           </div>
@@ -674,11 +674,11 @@
 
       <!-- TAB 4: ZOOM MS UTILITY - BANK ASLI MS-60B (105-BYTE .60b / SYX / ZIP / TEKS) -->
       <div id="tab-zoombank" class="side-tab-panel flex flex-col gap-3">
-        <div class="bg-white/95 border border-slate-200 rounded-2xl p-4">
+        <div class="bg-slate-800/95 border border-slate-600 rounded-2xl p-4">
           <div class="flex items-start justify-between gap-2 mb-1">
             <div>
-              <h2 class="text-sm font-bold text-slate-800">Zoom MS Utility — Bank Asli MS-60B</h2>
-              <p class="text-[11px] text-slate-500">Patch 105-byte format asli pedal: <span
+              <h2 class="text-sm font-bold text-slate-100">Zoom MS Utility — Bank Asli MS-60B</h2>
+              <p class="text-[11px] text-slate-300">Patch 105-byte format asli pedal: <span
                   class="font-mono text-cyan-300">.60b</span> / <span class="font-mono text-cyan-300">.syx</span> /
                 bank <span class="font-mono text-cyan-300">.zip</span> / teks guitarpatches.com</p>
             </div>
@@ -690,83 +690,83 @@
           <!-- Import / Export / Tuner -->
           <div class="flex flex-wrap gap-1.5 mt-3">
             <button id="btnZoomImportBank" type="button"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-mono text-cyan-300 transition"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-[11px] font-mono text-cyan-300 transition"
               title="Impor .zip (bank 50 slot), .60b, .syx biner, .txt hex, atau teks guitarpatches.com">⬆
               Impor Bank / Patch</button>
             <input type="file" id="fileZoomImport" accept=".zip,.60b,.syx,.txt" class="hidden" />
             <button id="btnZoomExportBank" type="button"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-mono text-amber-300 transition"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-[11px] font-mono text-amber-300 transition"
               title="Unduh bank 50 slot sebagai .60b.zip (NN@NAMA.60b) - kompatibel ZoomMSUtility">⬇
               Ekspor Bank .zip</button>
             <button id="btnZoomTuner" type="button"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-mono text-emerald-300 transition"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-[11px] font-mono text-emerald-300 transition"
               title="Toggle Tuner Mode pedal fisik via MIDI CC#74">Tuner CC#74</button>
           </div>
 
           <!-- 50-Slot Real Bank Grid -->
           <div class="mt-3 mb-1.5 flex items-center justify-between">
-            <span class="text-[10px] font-mono text-slate-500">BANK 50 SLOT <span class="text-slate-600">(klik untuk
+            <span class="text-[10px] font-mono text-slate-300">BANK 50 SLOT <span class="text-slate-300">(klik untuk
                 pilih)</span></span>
-            <span class="text-[10px] font-mono text-slate-500">Editor 0x50 / Dump 0x29</span>
+            <span class="text-[10px] font-mono text-slate-300">Editor 0x50 / Dump 0x29</span>
           </div>
           <div id="zoomBankGrid" class="grid grid-cols-10 gap-1"></div>
 
           <!-- Selected Slot Detail -->
           <div id="zoomBankDetail"
-            class="mt-3 p-2.5 rounded-xl bg-slate-950/80 border border-slate-200 text-[11px] min-h-[110px]"></div>
+            class="mt-3 p-2.5 rounded-xl bg-slate-950/80 border border-slate-600 text-[11px] min-h-[110px]"></div>
 
           <!-- Bank Actions -->
           <div class="grid grid-cols-2 gap-1.5 mt-3">
             <button id="btnZoomStoreStudio" type="button"
-              class="px-2.5 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-slate-800 text-[11px] font-semibold transition"
+              class="px-2.5 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-slate-900 text-[11px] font-semibold transition"
               title="Konversi racikan Studio ke patch asli 105 byte lalu simpan ke slot bank terpilih">Tulis dari
               Studio</button>
             <button id="btnZoomLoadStudio" type="button"
-              class="px-2.5 py-1.5 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-slate-800 text-[11px] font-semibold transition"
+              class="px-2.5 py-1.5 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-slate-100 text-[11px] font-semibold transition"
               title="Muat patch asli dari slot bank terpilih ke Studio">Muat ke Studio</button>
             <button id="btnZoomSendReal" type="button"
-              class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-slate-800 text-[11px] font-semibold transition"
+              class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-slate-100 text-[11px] font-semibold transition"
               title="Kirim patch asli 105 byte ke pedal (Editor Mode 0x50 + Program Change + SysEx 0x28 + Store 0x32)">Kirim ke
               Pedal</button>
             <button id="btnZoomExportReal" type="button"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-mono text-amber-300 transition"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-[11px] font-mono text-amber-300 transition"
               title="Unduh patch slot terpilih sebagai file teks hex .60b">⬇ Ekspor .60b</button>
           </div>
 
           <!-- ================= EDITOR PATCH ASLI (142 EFEK MS-60B) ================= -->
-          <div id="zoomEditorBox" class="mt-3 pt-3 border-t border-slate-200">
+          <div id="zoomEditorBox" class="mt-3 pt-3 border-t border-slate-600">
             <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[10px] font-mono text-slate-500">EDITOR PATCH ASLI <span class="text-slate-600">(142 efek
+              <span class="text-[10px] font-mono text-slate-300">EDITOR PATCH ASLI <span class="text-slate-300">(142 efek
                   MS-60B)</span></span>
               <span id="zeLiveBadge"
-                class="shrink-0 text-[9px] font-mono px-1.5 py-0.5 rounded border border-slate-300 bg-slate-900 text-slate-500"
+                class="shrink-0 text-[9px] font-mono px-1.5 py-0.5 rounded border border-slate-500 bg-slate-900 text-slate-300"
                 title="Edit langsung dikirim ke buffer program aktif pedal (0x31 / 0x28). Klik Kirim ke Pedal untuk menyimpan permanen (Store 0x32).">LIVE</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <label class="text-[9px] font-mono text-slate-500 shrink-0" for="zeName">NAMA</label>
+              <label class="text-[9px] font-mono text-slate-300 shrink-0" for="zeName">NAMA</label>
               <input id="zeName" type="text" maxlength="10" spellcheck="false" autocomplete="off"
-                class="flex-1 min-w-0 rounded-lg bg-slate-950 border border-slate-300 focus:border-cyan-500 outline-none px-2 py-1.5 font-mono text-[11px] text-slate-800 tracking-widest uppercase"
+                class="flex-1 min-w-0 rounded-lg bg-slate-950 border border-slate-500 focus:border-cyan-500 outline-none px-2 py-1.5 font-mono text-[11px] text-slate-100 tracking-widest uppercase"
                 placeholder="PATCH NAME" title="Nama patch (maks 10 karakter ASCII)" />
               <button id="zeNewPatch" type="button"
-                class="shrink-0 px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[10px] font-mono text-slate-600 transition"
+                class="shrink-0 px-2 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 border border-slate-500 text-[10px] font-mono text-slate-300 transition"
                 title="Kosongkan slot terpilih dan mulai patch baru (4 slot THRU)">Patch Baru</button>
             </div>
-            <div id="zeInfo" class="mt-1 text-[9px] font-mono text-slate-500 leading-snug"></div>
+            <div id="zeInfo" class="mt-1 text-[9px] font-mono text-slate-300 leading-snug"></div>
             <div id="zeSlots" class="mt-2 flex flex-col gap-2"></div>
           </div>
 
           <!-- Paste Text Import -->
-          <div class="mt-3 pt-3 border-t border-slate-200">
-            <label class="block text-[10px] font-mono text-slate-500 mb-1.5" for="zoomPasteText">TEMPEL TEKS PATCH (HEX
+          <div class="mt-3 pt-3 border-t border-slate-600">
+            <label class="block text-[10px] font-mono text-slate-300 mb-1.5" for="zoomPasteText">TEMPEL TEKS PATCH (HEX
               .60b / BANK 1:f05200... / HALAMAN GUITARPATCHES.COM)</label>
             <textarea id="zoomPasteText" rows="4" spellcheck="false"
               placeholder="Contoh: 1:f052005f28... atau teks halaman EFFECT 1: ... / Page 1-1 ..."
-              class="w-full rounded-lg bg-slate-950 border border-slate-300 focus:border-cyan-500 outline-none p-2 font-mono text-[10px] text-slate-200 resize-y"></textarea>
+              class="w-full rounded-lg bg-slate-950 border border-slate-500 focus:border-cyan-500 outline-none p-2 font-mono text-[10px] text-slate-200 resize-y"></textarea>
             <div class="flex items-center justify-between gap-2 mt-1.5">
-              <span class="text-[10px] text-slate-500 leading-snug">22 efek Studio dipetakan 2 arah ke ID asli
+              <span class="text-[10px] text-slate-300 leading-snug">22 efek Studio dipetakan 2 arah ke ID asli
                 MS-60B. Efek asli lain tetap tersimpan utuh di bank &amp; terkirim ke pedal.</span>
               <button id="btnZoomParseText" type="button"
-                class="shrink-0 px-2.5 py-1.5 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-slate-800 text-[11px] font-semibold transition">Impor
+                class="shrink-0 px-2.5 py-1.5 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-slate-100 text-[11px] font-semibold transition">Impor
                 Teks</button>
             </div>
           </div>
@@ -780,36 +780,36 @@
   <div id="effectPickerModal"
     class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
     <div
-      class="bg-slate-900 border border-slate-300 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      class="bg-slate-900 border border-slate-500 rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <!-- Modal Header -->
-      <div class="px-4 py-3 bg-slate-950 border-b border-slate-200 flex items-center justify-between">
+      <div class="px-4 py-3 bg-slate-950 border-b border-slate-600 flex items-center justify-between">
         <div>
-          <h3 class="text-sm font-bold text-slate-800">Pilih Efek Zoom MS-60B (Firmware v2.00)</h3>
-          <p class="text-[11px] text-slate-500">Mengisi <span id="modalTargetSlotLabel"
+          <h3 class="text-sm font-bold text-slate-100">Pilih Efek Zoom MS-60B (Firmware v2.00)</h3>
+          <p class="text-[11px] text-slate-300">Mengisi <span id="modalTargetSlotLabel"
               class="text-amber-400 font-mono font-bold">SLOT 1</span></p>
         </div>
         <button id="btnCloseEffectModal"
-          class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-red-900 text-slate-600 hover:text-slate-800 flex items-center justify-center font-bold transition">✕</button>
+          class="w-8 h-8 rounded-lg bg-slate-600 hover:bg-red-900 text-slate-300 hover:text-slate-100 flex items-center justify-center font-bold transition">✕</button>
       </div>
 
       <!-- Category Filter Tabs -->
-      <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-200 flex flex-wrap gap-1.5" id="modalCategoryTabs">
-        <button class="cat-filter-btn active px-2.5 py-1 rounded-lg text-xs font-semibold bg-zoom-crimson text-slate-800"
+      <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-600 flex flex-wrap gap-1.5" id="modalCategoryTabs">
+        <button class="cat-filter-btn active px-2.5 py-1 rounded-lg text-xs font-semibold bg-zoom-crimson text-slate-100"
           data-cat="ALL">Semua</button>
         <button
-          class="cat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200"
+          class="cat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-600 text-slate-300 hover:bg-slate-500"
           data-cat="AMP">Amp / Preamp</button>
         <button
-          class="cat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200"
+          class="cat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-600 text-slate-300 hover:bg-slate-500"
           data-cat="DYN">Dynamics / EQ</button>
         <button
-          class="cat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200"
+          class="cat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-600 text-slate-300 hover:bg-slate-500"
           data-cat="DRV">Drive / DI</button>
         <button
-          class="cat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200"
+          class="cat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-600 text-slate-300 hover:bg-slate-500"
           data-cat="MOD">Mod / Octave</button>
         <button
-          class="cat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200"
+          class="cat-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-600 text-slate-300 hover:bg-slate-500"
           data-cat="DLY">Delay / Reverb</button>
       </div>
 
@@ -1511,11 +1511,11 @@
       if (!logBox) return;
       const time = new Date().toLocaleTimeString("id-ID", { hour12: false });
       const row = document.createElement("div");
-      const dirColor = direction === "TX" ? "text-amber-300" : direction === "RX" ? "text-cyan-300" : "text-slate-500";
+      const dirColor = direction === "TX" ? "text-amber-300" : direction === "RX" ? "text-cyan-300" : "text-slate-300";
       const hexStr = hexBytes
         ? `<span class="text-emerald-400 ml-1.5">[${Array.from(hexBytes).map(b => b.toString(16).padStart(2, "0").toUpperCase()).join(" ")}]</span>`
         : "";
-      row.innerHTML = `<span class="text-slate-500">${time}</span> <span class="font-bold ${dirColor}">[${direction}]</span> ${message}${hexStr}`;
+      row.innerHTML = `<span class="text-slate-300">${time}</span> <span class="font-bold ${dirColor}">[${direction}]</span> ${message}${hexStr}`;
       logBox.appendChild(row);
       logBox.scrollTop = logBox.scrollHeight;
     }
@@ -1650,7 +1650,7 @@
       } else {
         dot.className = "w-2 h-2 rounded-full bg-amber-500";
         text.textContent = "OFFLINE";
-        text.className = "text-slate-500";
+        text.className = "text-slate-300";
         btnLabel.textContent = "Hubungkan MS-60B";
       }
     }
@@ -1746,7 +1746,7 @@
         const card = document.createElement("div");
         card.className = `rounded-xl p-2.5 border transition-all cursor-pointer flex flex-col justify-between relative ${isSelected
             ? "bg-gradient-to-b from-red-950/90 to-slate-900 border-red-500 shadow-lg shadow-red-950/40 ring-1 ring-red-400/50"
-            : "bg-white/95 border-slate-200 hover:border-slate-600"
+            : "bg-slate-800/95 border-slate-600 hover:border-slate-600"
           } ${!slot.enabled ? "opacity-60" : ""}`;
 
         card.onclick = () => {
@@ -1757,25 +1757,25 @@
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-1 mb-1.5">
-              <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${isSelected ? "bg-red-600 text-slate-800" : "bg-slate-100 text-slate-500"
+              <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${isSelected ? "bg-red-600 text-slate-100" : "bg-slate-600 text-slate-100"
           }">SLOT ${idx + 1}</span>
-              <span class="text-[9px] font-mono text-slate-500">${fx.catLabel}</span>
+              <span class="text-[9px] font-mono text-slate-300">${fx.catLabel}</span>
             </div>
-            <div class="font-lcd text-base sm:text-lg font-bold tracking-wide text-slate-800 truncate">${fx.name}</div>
-            <p class="text-[10px] text-slate-500 line-clamp-2 mt-0.5 leading-snug">${fx.desc}</p>
+            <div class="font-lcd text-base sm:text-lg font-bold tracking-wide text-slate-100 truncate">${fx.name}</div>
+            <p class="text-[10px] text-slate-300 line-clamp-2 mt-0.5 leading-snug">${fx.desc}</p>
           </div>
 
-          <div class="mt-2.5 pt-2 border-t border-slate-200/80 flex items-center justify-between gap-1">
+          <div class="mt-2.5 pt-2 border-t border-slate-600/80 flex items-center justify-between gap-1">
             <!-- Reorder Left/Right -->
             <div class="flex items-center gap-0.5">
-              <button class="slot-move-left p-1 rounded bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-600 disabled:opacity-30" ${idx === 0 ? "disabled" : ""} title="Geser ke kiri">◀</button>
-              <button class="slot-move-right p-1 rounded bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-600 disabled:opacity-30" ${idx === 3 ? "disabled" : ""} title="Geser ke kanan">▶</button>
+              <button class="slot-move-left p-1 rounded bg-slate-600 hover:bg-slate-500 text-[10px] text-slate-300 disabled:opacity-30" ${idx === 0 ? "disabled" : ""} title="Geser ke kiri">◀</button>
+              <button class="slot-move-right p-1 rounded bg-slate-600 hover:bg-slate-500 text-[10px] text-slate-300 disabled:opacity-30" ${idx === 3 ? "disabled" : ""} title="Geser ke kanan">▶</button>
             </div>
 
             <!-- Change Effect & Power Toggle -->
             <div class="flex items-center gap-1">
-              <button class="slot-change-btn px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-mono text-amber-300" title="Ganti jenis efek">Ganti</button>
-              <button class="slot-toggle-btn px-1.5 py-1 rounded text-[10px] font-mono font-bold ${slot.enabled ? "bg-emerald-600 text-slate-800" : "bg-slate-100 text-slate-500"
+              <button class="slot-change-btn px-1.5 py-1 rounded bg-slate-600 hover:bg-slate-500 text-[10px] font-mono text-amber-300" title="Ganti jenis efek">Ganti</button>
+              <button class="slot-toggle-btn px-1.5 py-1 rounded text-[10px] font-mono font-bold ${slot.enabled ? "bg-emerald-600 text-white" : "bg-slate-600 text-slate-100"
           }">${slot.enabled ? "ON" : "OFF"}</button>
             </div>
           </div>
@@ -2003,27 +2003,27 @@
 
       TONE_RECIPES.forEach(recipe => {
         const card = document.createElement("div");
-        card.className = "p-3 rounded-xl bg-white/95 hover:bg-slate-100/80 border border-slate-200 hover:border-red-500/60 transition cursor-pointer group";
+        card.className = "p-3 rounded-xl bg-slate-800/95 hover:bg-slate-600/80 border border-slate-600 hover:border-red-500/60 transition cursor-pointer group";
 
         const chainSummary = recipe.slots
-          .map(s => `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono ${s.enabled ? "bg-slate-100 text-emerald-300 border border-emerald-800/40" : "bg-slate-900 text-slate-500 line-through"}">${s.effectId}</span>`)
-          .join(`<span class="text-slate-600 text-[10px]">→</span>`);
+          .map(s => `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono ${s.enabled ? "bg-slate-600 text-emerald-300 border border-emerald-800/40" : "bg-slate-900 text-slate-300 line-through"}">${s.effectId}</span>`)
+          .join(`<span class="text-slate-300 text-[10px]">→</span>`);
 
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex items-center gap-1.5 mb-1">
                 <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-red-950 text-red-300 border border-red-800/50">${recipe.tag}</span>
-                <span class="text-[10px] font-mono text-slate-500">${recipe.setlist}</span>
+                <span class="text-[10px] font-mono text-slate-300">${recipe.setlist}</span>
               </div>
-              <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-amber-300 transition">${recipe.title}</h3>
-              <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${recipe.subtitle}</p>
+              <h3 class="text-xs sm:text-sm font-bold text-slate-100 group-hover:text-amber-300 transition">${recipe.title}</h3>
+              <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">${recipe.subtitle}</p>
             </div>
-            <button class="shrink-0 px-2.5 py-1.5 rounded-lg bg-zoom-crimson group-hover:bg-red-500 text-slate-800 text-[11px] font-semibold shadow transition">
+            <button class="shrink-0 px-2.5 py-1.5 rounded-lg bg-zoom-crimson group-hover:bg-red-500 text-slate-100 text-[11px] font-semibold shadow transition">
               Muat
             </button>
           </div>
-          <div class="mt-2.5 pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-1">
+          <div class="mt-2.5 pt-2 border-t border-slate-600/80 flex flex-wrap items-center gap-1">
             ${chainSummary}
           </div>
         `;
@@ -2056,7 +2056,7 @@
       const container = document.getElementById("cheatSheetContent");
       container.innerHTML = `
         <div class="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-950/40 via-slate-950 to-red-950/40 border border-amber-500/25 flex items-center justify-between">
-          <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider">Signature Tone Sheet</span>
+          <span class="text-[10px] font-mono text-slate-300 uppercase tracking-wider">Signature Tone Sheet</span>
           <span class="text-xs font-mono font-bold text-amber-300">G00dN1ght Tonez</span>
         </div>
       `;
@@ -2064,14 +2064,14 @@
       state.slots.forEach((slot, idx) => {
         const fx = MS60B_EFFECTS[slot.effectId] || MS60B_EFFECTS["OptComp"];
         const card = document.createElement("div");
-        card.className = `p-3 rounded-xl border ${slot.enabled ? "bg-white/95 border-slate-200" : "bg-slate-950/40 border-slate-200/50 opacity-60"}`;
+        card.className = `p-3 rounded-xl border ${slot.enabled ? "bg-slate-800/95 border-slate-600" : "bg-slate-950/40 border-slate-600/50 opacity-60"}`;
 
         const paramsHtml = fx.params.map((p, pIdx) => {
           const rawVal = slot.values[pIdx] !== undefined ? slot.values[pIdx] : p.default;
           const disp = p.labels ? (p.labels[rawVal] ?? rawVal) : rawVal;
           return `
-            <div class="flex items-center justify-between bg-white/95 px-2 py-1 rounded border border-slate-200/80 text-[11px] font-mono">
-              <span class="text-slate-500">${p.name}</span>
+            <div class="flex items-center justify-between bg-slate-800/95 px-2 py-1 rounded border border-slate-600/80 text-[11px] font-mono">
+              <span class="text-slate-300">${p.name}</span>
               <span class="text-amber-300 font-bold">${disp}</span>
             </div>
           `;
@@ -2080,11 +2080,11 @@
         card.innerHTML = `
           <div class="flex items-center justify-between mb-2">
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">SLOT ${idx + 1}</span>
-              <span class="font-lcd text-base font-bold text-slate-800">${fx.name}</span>
-              <span class="text-[10px] font-mono text-slate-500">${fx.catLabel}</span>
+              <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-600 text-slate-300">SLOT ${idx + 1}</span>
+              <span class="font-lcd text-base font-bold text-slate-100">${fx.name}</span>
+              <span class="text-[10px] font-mono text-slate-300">${fx.catLabel}</span>
             </div>
-            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${slot.enabled ? "bg-emerald-950 text-emerald-300 border border-emerald-700/50" : "bg-slate-100 text-slate-500"}">
+            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${slot.enabled ? "bg-emerald-950 text-emerald-300 border border-emerald-700/50" : "bg-slate-600 text-slate-100"}">
               ${slot.enabled ? "ON" : "BYPASS"}
             </span>
           </div>
@@ -2144,18 +2144,18 @@
         card.className = `text-left p-3 rounded-xl border transition flex flex-col justify-between ${
           isCurrent
             ? "bg-red-950/70 border-red-500 ring-1 ring-red-400/50"
-            : "bg-slate-950/80 border-slate-200 hover:border-slate-600 hover:bg-slate-100/70"
+            : "bg-slate-950/80 border-slate-600 hover:border-slate-600 hover:bg-slate-600/70"
         }`;
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="font-lcd text-base font-bold text-slate-800">${fx.name}</span>
+              <span class="font-lcd text-base font-bold text-slate-100">${fx.name}</span>
               <div class="flex items-center gap-1">
-                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-amber-300">${fx.catLabel}</span>
-                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-500">DSP ${fx.dspCost}%</span>
+                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-600 text-amber-300">${fx.catLabel}</span>
+                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-300">DSP ${fx.dspCost}%</span>
               </div>
             </div>
-            <p class="text-[11px] text-slate-500 leading-snug">${fx.desc}</p>
+            <p class="text-[11px] text-slate-300 leading-snug">${fx.desc}</p>
           </div>
         `;
         card.onclick = () => {
@@ -2224,7 +2224,7 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="p-6 text-center rounded-xl border border-dashed border-slate-200 text-xs text-slate-500">
+          <div class="p-6 text-center rounded-xl border border-dashed border-slate-600 text-xs text-slate-300">
             Belum ada patch tersimpan untuk kategori ini. Klik "+ Simpan Patch Ini" untuk menyimpan racikan aktif.
           </div>
         `;
@@ -2233,7 +2233,7 @@
 
       filtered.forEach(patch => {
         const row = document.createElement("div");
-        row.className = "p-3 rounded-xl bg-white/95 border border-slate-200 hover:border-slate-600 transition flex items-center justify-between gap-2";
+        row.className = "p-3 rounded-xl bg-slate-800/95 border border-slate-600 hover:border-slate-600 transition flex items-center justify-between gap-2";
 
         const chainStr = (patch.slots || [])
           .filter(s => s.enabled)
@@ -2243,15 +2243,15 @@
         row.innerHTML = `
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 mb-0.5">
-              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-amber-300">MEM ${String(patch.memorySlot || 1).padStart(2, "0")}</span>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-600 text-amber-300">MEM ${String(patch.memorySlot || 1).padStart(2, "0")}</span>
               <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-red-950/80 text-red-300 border border-red-800/40">${patch.setlist || "Top 40"}</span>
             </div>
-            <div class="font-lcd text-base font-bold text-slate-800 truncate">${patch.patchName}</div>
-            <div class="text-[10px] font-mono text-slate-500 truncate">${chainStr || "Semua slot bypass"}</div>
+            <div class="font-lcd text-base font-bold text-slate-100 truncate">${patch.patchName}</div>
+            <div class="text-[10px] font-mono text-slate-300 truncate">${chainStr || "Semua slot bypass"}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button class="patch-load-btn px-2.5 py-1.5 rounded-lg bg-zoom-crimson hover:bg-red-500 text-slate-800 text-[11px] font-semibold transition">Muat</button>
-            <button class="patch-del-btn px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-red-900 text-slate-600 hover:text-slate-800 text-[11px] transition" title="Hapus patch">✕</button>
+            <button class="patch-load-btn px-2.5 py-1.5 rounded-lg bg-zoom-crimson hover:bg-red-500 text-slate-100 text-[11px] font-semibold transition">Muat</button>
+            <button class="patch-del-btn px-2 py-1.5 rounded-lg bg-slate-600 hover:bg-red-900 text-slate-300 hover:text-slate-100 text-[11px] transition" title="Hapus patch">✕</button>
           </div>
         `;
 
@@ -2312,7 +2312,7 @@
         const opt = document.createElement("option");
         opt.value = String(m);
         opt.textContent = String(m).padStart(2, "0");
-        opt.className = "bg-slate-900 text-slate-800";
+        opt.className = "bg-slate-900 text-slate-100";
         memSelect.appendChild(opt);
       }
       memSelect.value = String(state.memorySlot);
@@ -2415,18 +2415,18 @@
         arrow.textContent = hidden ? "▼" : "▲";
       };
       document.getElementById("btnClearMidiLog").onclick = () => {
-        document.getElementById("midiLogOutput").innerHTML = `<div class="text-slate-500">[SYSTEM] Log dibersihkan.</div>`;
+        document.getElementById("midiLogOutput").innerHTML = `<div class="text-slate-300">[SYSTEM] Log dibersihkan.</div>`;
       };
 
       // Side Panel Tabs
       document.querySelectorAll(".side-tab-btn").forEach(btn => {
         btn.onclick = () => {
           document.querySelectorAll(".side-tab-btn").forEach(b => {
-            b.classList.remove("active", "bg-zoom-crimson", "text-slate-800", "shadow");
-            b.classList.add("text-slate-500");
+            b.classList.remove("active", "bg-zoom-crimson", "text-slate-100", "shadow");
+            b.classList.add("text-slate-300");
           });
-          btn.classList.add("active", "bg-zoom-crimson", "text-slate-800", "shadow");
-          btn.classList.remove("text-slate-500");
+          btn.classList.add("active", "bg-zoom-crimson", "text-slate-100", "shadow");
+          btn.classList.remove("text-slate-300");
 
           document.querySelectorAll(".side-tab-panel").forEach(p => {
             p.classList.add("hidden");
@@ -2444,11 +2444,11 @@
       document.querySelectorAll(".setlist-pill").forEach(pill => {
         pill.onclick = () => {
           document.querySelectorAll(".setlist-pill").forEach(p => {
-            p.classList.remove("active", "bg-red-900/80", "text-slate-800", "border", "border-red-600/50");
-            p.classList.add("bg-slate-100", "text-slate-600");
+            p.classList.remove("active", "bg-red-900/80", "text-slate-100", "border", "border-red-600/50");
+            p.classList.add("bg-slate-600", "text-slate-300");
           });
-          pill.classList.add("active", "bg-red-900/80", "text-slate-800", "border", "border-red-600/50");
-          pill.classList.remove("bg-slate-100", "text-slate-600");
+          pill.classList.add("active", "bg-red-900/80", "text-slate-100", "border", "border-red-600/50");
+          pill.classList.remove("bg-slate-600", "text-slate-300");
           state.activeSetlistFilter = pill.dataset.setlist;
           renderSavedPatchesList();
         };
@@ -2581,11 +2581,11 @@
       document.querySelectorAll(".cat-filter-btn").forEach(btn => {
         btn.onclick = () => {
           document.querySelectorAll(".cat-filter-btn").forEach(b => {
-            b.classList.remove("bg-zoom-crimson", "text-slate-800");
-            b.classList.add("bg-slate-100", "text-slate-600");
+            b.classList.remove("bg-zoom-crimson", "text-slate-100");
+            b.classList.add("bg-slate-600", "text-slate-300");
           });
-          btn.classList.add("bg-zoom-crimson", "text-slate-800");
-          btn.classList.remove("bg-slate-100", "text-slate-600");
+          btn.classList.add("bg-zoom-crimson", "text-slate-100");
+          btn.classList.remove("bg-slate-600", "text-slate-300");
           state.modalCategoryFilter = btn.dataset.cat;
           renderEffectPickerGrid();
         };
@@ -2747,7 +2747,7 @@
       if (!badge) return;
       const eng = audioEngine;
       let label = "AUDIO: IDLE";
-      let cls = "bg-slate-950 text-slate-500 border-slate-200";
+      let cls = "bg-slate-950 text-slate-300 border-slate-600";
       if (eng.riffPlaying && eng.liveActive) {
         label = "AUDIO: RIFF + LIVE";
         cls = "bg-emerald-950 text-emerald-300 border-emerald-600/60";
@@ -2782,8 +2782,8 @@
         liveBtn.classList.toggle("bg-cyan-900", eng.liveActive);
         liveBtn.classList.toggle("border-cyan-500", eng.liveActive);
         liveBtn.classList.toggle("text-cyan-100", eng.liveActive);
-        liveBtn.classList.toggle("bg-slate-100", !eng.liveActive);
-        liveBtn.classList.toggle("border-slate-300", !eng.liveActive);
+        liveBtn.classList.toggle("bg-slate-600", !eng.liveActive);
+        liveBtn.classList.toggle("border-slate-500", !eng.liveActive);
         liveBtn.classList.toggle("text-cyan-300", !eng.liveActive);
       }
     }
@@ -7489,37 +7489,37 @@ if (typeof module === 'object') {module.exports = apatch;}
     var box = document.getElementById("zoomBankDetail");
     if (!box) return;
     var info = bankPatchInfo(zoomSelected);
-    var html = '<div class="flex items-center justify-between mb-1.5"><span class="text-cyan-300 font-bold">SLOT ' + pad2(zoomSelected + 1) + '</span><span class="text-slate-500">' + (info ? '105 byte &bull; format asli MS-60B' : 'kosong') + '</span></div>';
+    var html = '<div class="flex items-center justify-between mb-1.5"><span class="text-cyan-300 font-bold">SLOT ' + pad2(zoomSelected + 1) + '</span><span class="text-slate-300">' + (info ? '105 byte &bull; format asli MS-60B' : 'kosong') + '</span></div>';
     if (!info) {
-      box.innerHTML = html + '<div class="text-slate-500 leading-relaxed">Belum ada patch di slot ini. Klik <b class="text-amber-300">Tulis dari Studio</b> untuk menyimpan racikan aktif, atau <b class="text-cyan-300">Impor Bank/Patch</b> (.zip / .60b / .syx / .txt).</div>';
+      box.innerHTML = html + '<div class="text-slate-300 leading-relaxed">Belum ada patch di slot ini. Klik <b class="text-amber-300">Tulis dari Studio</b> untuk menyimpan racikan aktif, atau <b class="text-cyan-300">Impor Bank/Patch</b> (.zip / .60b / .syx / .txt).</div>';
       return;
     }
-    html += '<div class="text-slate-800 font-bold mb-1.5 tracking-wide">' + escapeHtml(info.desc.name || "(tanpa nama)") + '</div>';
+    html += '<div class="text-slate-100 font-bold mb-1.5 tracking-wide">' + escapeHtml(info.desc.name || "(tanpa nama)") + '</div>';
     info.desc.slots.forEach(function (s) {
       var tag;
-      if (s.id === 0) tag = '<span class="text-slate-600">kosong / THRU</span>';
-      else tag = '<span class="' + (s.enabled ? "text-emerald-300" : "text-slate-500") + '">' + (s.enabled ? "ON" : "OFF") + '</span> <span class="text-slate-100">' + escapeHtml(s.name) + '</span>';
+      if (s.id === 0) tag = '<span class="text-slate-300">kosong / THRU</span>';
+      else tag = '<span class="' + (s.enabled ? "text-emerald-300" : "text-slate-300") + '">' + (s.enabled ? "ON" : "OFF") + '</span> <span class="text-slate-100">' + escapeHtml(s.name) + '</span>';
       var note = "";
       if (s.id !== 0) note = s.supported
         ? '<span class="text-cyan-300">&#8594; Studio: ' + escapeHtml(s.studioEffectId) + '</span>'
         : '<span class="text-amber-400">tidak ada di Studio &#8212; tetap tersimpan &amp; terkirim ke pedal</span>';
-      html += '<div class="flex items-start justify-between gap-2 py-1 border-t border-slate-200/70"><span class="whitespace-nowrap">' + s.slot + '. ' + tag + '</span><span class="text-right">' + note + '</span></div>';
+      html += '<div class="flex items-start justify-between gap-2 py-1 border-t border-slate-600/70"><span class="whitespace-nowrap">' + s.slot + '. ' + tag + '</span><span class="text-right">' + note + '</span></div>';
       if (s.id !== 0 && s.params && s.params.length) {
         var pstr = s.params.map(function (p) { return p.name + ": " + p.display; }).join(" \u00b7 ");
-        html += '<div class="text-[9px] font-mono text-slate-500 truncate -mt-0.5 mb-0.5" title="' + escapeHtml(pstr) + '">' + escapeHtml(pstr) + '</div>';
+        html += '<div class="text-[9px] font-mono text-slate-300 truncate -mt-0.5 mb-0.5" title="' + escapeHtml(pstr) + '">' + escapeHtml(pstr) + '</div>';
       }
     });
     box.innerHTML = html;
   }
 
   function zoomCellClass(i, info, sel) {
-    return "rounded-md border px-1 py-1 text-left font-mono transition " + (sel ? "bg-cyan-950/80 border-cyan-400 ring-1 ring-cyan-400/60" : (info ? "bg-white/95 border-slate-200 hover:border-slate-600" : "bg-slate-950/50 border-slate-200/60 hover:border-slate-300"));
+    return "rounded-md border px-1 py-1 text-left font-mono transition " + (sel ? "bg-cyan-950/80 border-cyan-400 ring-1 ring-cyan-400/60" : (info ? "bg-slate-800/95 border-slate-600 hover:border-slate-600" : "bg-slate-950/50 border-slate-600/60 hover:border-slate-500"));
   }
   function zoomCellTitle(i, info) {
     return info ? ("Slot " + pad2(i + 1) + " - " + info.desc.name) : ("Slot " + pad2(i + 1) + " - kosong");
   }
   function zoomCellHtml(i, info, sel) {
-    return '<div class="text-[8px] leading-none ' + (sel ? "text-cyan-300" : "text-slate-500") + '">' + pad2(i + 1) + '</div><div class="text-[9px] leading-tight font-bold truncate ' + (info ? "text-slate-100" : "text-slate-600") + '">' + (info ? escapeHtml(info.desc.name || "(tanpa nama)") : "&mdash;") + '</div>';
+    return '<div class="text-[8px] leading-none ' + (sel ? "text-cyan-300" : "text-slate-300") + '">' + pad2(i + 1) + '</div><div class="text-[9px] leading-tight font-bold truncate ' + (info ? "text-slate-100" : "text-slate-300") + '">' + (info ? escapeHtml(info.desc.name || "(tanpa nama)") : "&mdash;") + '</div>';
   }
   // Perbarui 1 sel bank di tempat (tanpa rebuild editor / kehilangan fokus input)
   function refreshZoomCell(i) {
@@ -7617,7 +7617,7 @@ if (typeof module === 'object') {module.exports = apatch;}
     if (!b) return;
     if (typeof state === "undefined" || !state || !state.midiConnected) {
       b.textContent = "MIDI OFFLINE — LIVE OFF";
-      b.className = "shrink-0 text-[9px] font-mono px-1.5 py-0.5 rounded border border-slate-300 bg-slate-900 text-slate-500";
+      b.className = "shrink-0 text-[9px] font-mono px-1.5 py-0.5 rounded border border-slate-500 bg-slate-900 text-slate-300";
       b.title = "Hubungkan MIDI ke MS-60B untuk live edit. Perubahan tetap tersimpan di Bank Asli (browser).";
       return;
     }
@@ -7645,14 +7645,14 @@ if (typeof module === 'object') {module.exports = apatch;}
     if (info) {
       info.innerHTML = zoomEditDraft
         ? 'Slot <b class="text-cyan-300">' + pad2(zoomSelected + 1) + '</b> kosong — pilih efek / ubah nama untuk membuat patch baru di slot ini.'
-        : 'Mengedit <b class="text-cyan-300">Bank Asli slot ' + pad2(zoomSelected + 1) + '</b> — tersimpan otomatis di browser. <span class="text-slate-600">Kirim ke Pedal = simpan permanen (Store 0x32).</span>';
+        : 'Mengedit <b class="text-cyan-300">Bank Asli slot ' + pad2(zoomSelected + 1) + '</b> — tersimpan otomatis di browser. <span class="text-slate-300">Kirim ke Pedal = simpan permanen (Store 0x32).</span>';
     }
     updateLiveBadge();
   }
 
   function buildEffectSelect(f, currentId) {
     var sel = document.createElement("select");
-    sel.className = "ze-fx-select flex-1 min-w-0 rounded-md bg-slate-900 border border-slate-300 focus:border-cyan-500 outline-none px-1 py-1 font-mono text-[10px] text-slate-100";
+    sel.className = "ze-fx-select flex-1 min-w-0 rounded-md bg-slate-900 border border-slate-500 focus:border-cyan-500 outline-none px-1 py-1 font-mono text-[10px] text-slate-100";
     sel.setAttribute("data-slot", String(f));
     sel.title = "Pilih efek asli MS-60B untuk slot " + (f + 1);
     var ids = ms60EffectIds();
@@ -7688,14 +7688,14 @@ if (typeof module === 'object') {module.exports = apatch;}
     row.setAttribute("data-param-row", String(p));
     var raw = fx[2 + p] | 0;
     var lab = document.createElement("label");
-    lab.className = "w-[68px] shrink-0 truncate text-[10px] font-mono text-slate-500";
+    lab.className = "w-[68px] shrink-0 truncate text-[10px] font-mono text-slate-200";
     lab.textContent = pd.name;
     lab.title = pd.name + " (raw " + raw + ")";
     row.appendChild(lab);
     var kind = paramControlKind(pd);
     if (kind === "list" || kind === "enum") {
       var sel = document.createElement("select");
-      sel.className = "ze-param flex-1 min-w-0 rounded-md bg-slate-900 border border-slate-300 focus:border-cyan-500 outline-none px-1 py-1 font-mono text-[10px] text-slate-100";
+      sel.className = "ze-param flex-1 min-w-0 rounded-md bg-slate-900 border border-slate-500 focus:border-cyan-500 outline-none px-1 py-1 font-mono text-[10px] text-slate-100";
       sel.setAttribute("data-p", String(p));
       sel.setAttribute("data-kind", kind);
       sel.title = pd.name + " (raw " + raw + ")";
@@ -7746,7 +7746,7 @@ if (typeof module === 'object') {module.exports = apatch;}
     num.min = String(toDisp(0)); num.max = String(toDisp(maxN));
     num.step = decimals ? String(rate) : String(Math.max(1, Math.round(rate)));
     num.value = String(toDisp(clampInt(raw, 0, maxN)));
-    num.className = "ze-param w-[58px] shrink-0 rounded-md bg-slate-900 border border-slate-300 focus:border-cyan-500 outline-none px-1 py-0.5 font-mono text-[10px] text-right text-cyan-200";
+    num.className = "ze-param w-[58px] shrink-0 rounded-md bg-slate-900 border border-slate-500 focus:border-cyan-500 outline-none px-1 py-0.5 font-mono text-[10px] text-right text-cyan-200";
     num.setAttribute("data-p", String(p));
     num.setAttribute("data-kind", "num");
     num.title = isTime ? (pd.name + " (ms, " + pd.disp.min + ".." + (pd.disp.max - 1) + " ms / ketukan)") : (pd.name + " (raw " + raw + ")");
@@ -7789,12 +7789,12 @@ if (typeof module === 'object') {module.exports = apatch;}
     var id = fx[1] | 0;
     var ef = effectlist[id];
     var card = document.createElement("div");
-    card.className = "rounded-xl border border-slate-200 bg-slate-950/70 overflow-hidden";
+    card.className = "rounded-xl border border-slate-600 bg-slate-950/70 overflow-hidden";
     card.setAttribute("data-slot-card", String(f));
     var head = document.createElement("div");
-    head.className = "flex items-center gap-1.5 px-1.5 py-1.5 bg-slate-900/70 border-b border-slate-200/80";
+    head.className = "flex items-center gap-1.5 px-1.5 py-1.5 bg-slate-900/70 border-b border-slate-600/80";
     var tag = document.createElement("span");
-    tag.className = "shrink-0 font-mono text-[9px] font-bold " + (id ? "text-cyan-300" : "text-slate-600");
+    tag.className = "shrink-0 font-mono text-[9px] font-bold " + (id ? "text-cyan-300" : "text-slate-300");
     tag.textContent = "S" + (f + 1);
     head.appendChild(tag);
     var sel = buildEffectSelect(f, id);
@@ -7802,7 +7802,7 @@ if (typeof module === 'object') {module.exports = apatch;}
     head.appendChild(sel);
     var stBtn = document.createElement("button");
     stBtn.type = "button";
-    stBtn.className = "ze-state-btn shrink-0 px-1.5 py-1 rounded-md text-[9px] font-mono font-bold border transition " + (id === 0 ? "bg-slate-900 border-slate-200 text-slate-600" : (fx[0] ? "bg-emerald-700/80 border-emerald-500 text-slate-800" : "bg-slate-100 border-slate-300 text-slate-500"));
+    stBtn.className = "ze-state-btn shrink-0 px-1.5 py-1 rounded-md text-[9px] font-mono font-bold border transition " + (id === 0 ? "bg-slate-900 border-slate-600 text-slate-300" : (fx[0] ? "bg-emerald-700/80 border-emerald-500 text-slate-100" : "bg-slate-700 border-slate-500 text-slate-200"));
     stBtn.textContent = id === 0 ? "—" : (fx[0] ? "ON" : "OFF");
     stBtn.disabled = id === 0;
     stBtn.title = id === 0 ? "Slot kosong / THRU" : "Aktif / bypass efek (klik untuk toggle ON/OFF)";
@@ -7813,7 +7813,7 @@ if (typeof module === 'object') {module.exports = apatch;}
     body.className = "p-1.5 flex flex-col gap-1.5";
     if (id === 0) {
       var hint = document.createElement("div");
-      hint.className = "text-[10px] font-mono text-slate-600 px-0.5";
+      hint.className = "text-[10px] font-mono text-slate-300 px-0.5";
       hint.textContent = f === 0 ? "Pilih efek dari daftar untuk mulai meracik patch (THRU = kosong)." : "Kosong / THRU — pilih efek untuk mengisi slot ini.";
       body.appendChild(hint);
     } else if (!ef) {
@@ -7888,7 +7888,7 @@ if (typeof module === 'object') {module.exports = apatch;}
     var btn = card ? card.querySelector(".ze-state-btn") : null;
     if (btn) {
       btn.textContent = fx[0] ? "ON" : "OFF";
-      btn.className = "ze-state-btn shrink-0 px-1.5 py-1 rounded-md text-[9px] font-mono font-bold border transition " + (fx[0] ? "bg-emerald-700/80 border-emerald-500 text-slate-800" : "bg-slate-100 border-slate-300 text-slate-500");
+      btn.className = "ze-state-btn shrink-0 px-1.5 py-1 rounded-md text-[9px] font-mono font-bold border transition " + (fx[0] ? "bg-emerald-700/80 border-emerald-500 text-slate-100" : "bg-slate-700 border-slate-500 text-slate-200");
     }
     syncEditorToBank();
     notifyEditorStructural(f, "Editor: Slot " + (f + 1) + " " + ((effectlist[fx[1] | 0] || {}).name || "") + " -> " + (fx[0] ? "ON" : "OFF"));
@@ -8405,7 +8405,7 @@ if (typeof module === 'object') {module.exports = apatch;}
         tunerOn = !tunerOn;
         sendMidiBytes([0xB0, 0x4A, tunerOn ? 0x7F : 0x00], tunerOn ? "Tuner Mode ON (CC#74)" : "Tuner Mode OFF (CC#74)");
         btnTuner.className = tunerOn
-          ? "px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 border border-red-400 text-[11px] font-mono text-slate-800 shadow transition"
+          ? "px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 border border-red-400 text-[11px] font-mono text-slate-100 shadow transition"
           : tunerBaseClass;
         btnTuner.textContent = tunerOn ? "Tuner: ON" : "Tuner CC#74";
         showToast(tunerOn ? "Mode Tuner pedal ON (CC#74 = 127)." : "Mode Tuner pedal OFF (CC#74 = 0).", "info");
